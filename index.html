@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>👑 Siddhi's Royal Love Portal 👑</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load fun and elegant fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Custom styles for a regal, pink, and loving feel */
+        :root {
+            --primary-pink: #FF69B4; /* Hot Pink */
+            --secondary-gold: #FFD700; /* Gold */
+            --bg-light: #FCE4EC; /* Lightest Pink/Lavender */
+            --text-dark: #880E4F; /* Deep Pink/Maroon */
+            --accent-soft: #F48FB1; /* Light Pink Accent */
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-light);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            /* Dreamy background pattern */
+            background-image: radial-gradient(circle at 100% 100%, #f8bbd0 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        .card {
+            box-shadow: 0 20px 60px rgba(255, 105, 180, 0.9);
+            border: 10px solid var(--secondary-gold);
+            border-radius: 40px;
+            animation: glow 3s infinite alternate;
+        }
+
+        @keyframes glow {
+            from { box-shadow: 0 0 10px var(--primary-pink), 0 0 20px var(--secondary-gold), 0 20px 60px rgba(255, 105, 180, 0.9); }
+            to { box-shadow: 0 0 20px var(--primary-pink), 0 0 40px var(--secondary-gold), 0 20px 60px rgba(255, 105, 180, 0.9); }
+        }
+
+        .main-title {
+            font-family: 'Playfair Display', serif; /* Elegant font */
+            text-shadow: 2px 2px 0px var(--accent-soft);
+        }
+
+        .fun-section-title {
+            font-family: 'Permanent Marker', cursive; /* Playful font for interactive sections */
+            color: var(--text-dark);
+        }
+
+        .interactive-button {
+            transition: all 0.3s ease-in-out;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+        }
+        .interactive-button:hover {
+            transform: scale(1.05) rotate(-0.5deg);
+            filter: drop-shadow(0 8px 20px rgba(255, 105, 180, 0.8));
+        }
+
+        .display-box {
+            animation: pop-in 0.4s ease-out;
+            border: 3px dashed var(--primary-pink);
+            background-color: #FFFACD; /* Lemon Chiffon for contrast */
+        }
+
+        @keyframes pop-in {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Modal specific styles */
+        .photo-modal {
+            background-color: rgba(255, 240, 245, 0.95); /* Light pink translucent background */
+            z-index: 1000;
+        }
+        .modal-content {
+            box-shadow: 0 10px 30px rgba(136, 14, 79, 0.5);
+            border: 5px solid var(--secondary-gold);
+            animation: fadeIn 0.3s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .unveil-button {
+            animation: shimmer 1.5s infinite;
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+    </style>
+</head>
+<body class="p-4 sm:p-8">
+
+    <!-- Modal Structure (Hidden by Default) -->
+    <div id="photo-modal" class="photo-modal fixed inset-0 flex items-center justify-center hidden transition-opacity" style="z-index: 1000;">
+        <div class="modal-content bg-white p-6 sm:p-10 rounded-2xl w-11/12 max-w-lg text-center">
+            <h3 class="text-3xl font-extrabold text-[var(--primary-pink)] mb-4 main-title">💖 A Secret Memory 💖</h3>
+            <p id="modal-caption" class="text-xl text-gray-700 italic mb-6"></p>
+            <button onclick="closeModal()" class="bg-[var(--text-dark)] text-white font-bold py-2 px-6 rounded-full hover:bg-pink-800 transition">
+                Close
+            </button>
+        </div>
+    </div>
+
+    <div class="w-full max-w-5xl mx-auto">
+        
+        <!-- Royal Unveil Button (Initially Visible) -->
+        <div id="unveil-container" class="flex flex-col items-center justify-center h-[80vh] text-center">
+            <h1 class="text-4xl sm:text-6xl font-bold main-title text-[var(--text-dark)] mb-8">
+                Welcome to Princess Siddhi's Kingdom!
+            </h1>
+            <button id="unveil-button" class="unveil-button text-2xl sm:text-3xl font-extrabold py-5 px-12 rounded-full text-white 
+                bg-gradient-to-r from-[var(--primary-pink)] to-pink-500 shadow-xl border-4 border-[var(--secondary-gold)]
+                transition-all duration-500 hover:scale-110"
+                style="background-size: 200% auto;">
+                👑 Enter Siddhi's Kingdom 👑
+            </button>
+        </div>
+
+
+        <!-- Main Content (Initially Hidden) -->
+        <div id="main-content" class="card bg-white p-6 sm:p-10 transition-opacity duration-1000 opacity-0 hidden">
+
+            <!-- Title Section -->
+            <div class="mb-10">
+                <h1 class="main-title text-5xl sm:text-7xl font-extrabold text-[var(--text-dark)] leading-tight">
+                    My Queen, My Siddhi!
+                </h1>
+                <p class="text-xl sm:text-2xl text-gray-600 mt-3 font-medium">
+                    This kingdom is built just for your endless joy.
+                </p>
+            </div>
+            
+            <hr class="border-4 border-[var(--secondary-gold)] mb-8 rounded-full">
+
+            <!-- 1. Compliment Clicker Section -->
+            <div class="mb-10 p-6 bg-[var(--accent-soft)]/40 rounded-3xl">
+                <h2 class="text-3xl fun-section-title mb-4">Tap Here for Instant Happiness!</h2>
+                <button id="compliment-button" class="interactive-button bg-[var(--primary-pink)] text-white font-extrabold py-3 px-8 rounded-full text-xl shadow-lg hover:bg-pink-600">
+                    ✨ Sparkle Me Up! ✨
+                </button>
+                <div id="compliment-display" class="display-box mt-5 p-4 rounded-xl text-lg text-gray-800 font-semibold italic min-h-[40px] flex items-center justify-center opacity-0 transition-opacity">
+                    <!-- Compliment appears here -->
+                </div>
+            </div>
+
+            <!-- 2. Heart Collector Section -->
+            <div class="mb-10 p-6 bg-yellow-100/70 rounded-3xl border-4 border-dashed border-[var(--secondary-gold)]">
+                <h2 class="text-3xl fun-section-title mb-4">Collect My Love!</h2>
+                <div class="flex flex-col items-center space-y-4">
+                    <button id="heart-collector-button" class="interactive-button bg-[var(--secondary-gold)] text-[var(--text-dark)] font-extrabold py-3 px-8 rounded-full text-xl hover:bg-yellow-400">
+                        CLICK to Collect a Heart! ❤️
+                    </button>
+                    <p class="text-2xl font-bold text-gray-700 flex items-center space-x-2">
+                        Total Royal Affection: 
+                        <span id="heart-count" class="heart-count-display text-4xl font-mono bg-[var(--primary-pink)] text-white">0</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- 3. Secret Message Decoder -->
+            <div class="mb-10 p-6 bg-purple-100/70 rounded-3xl border-4 border-dotted border-purple-500">
+                <h2 class="text-3xl fun-section-title mb-4">Decipher the Secret Love Code!</h2>
+                <button id="decoder-button" class="interactive-button bg-purple-500 text-white font-extrabold py-3 px-8 rounded-full text-xl hover:bg-purple-600">
+                    🔓 Start Decoding 🔓
+                </button>
+                <div id="secret-message-display" class="display-box mt-5 p-4 rounded-xl text-lg text-gray-800 font-semibold italic min-h-[40px] flex items-center justify-center">
+                    <span class="text-gray-500">Awaiting decryption...</span>
+                </div>
+            </div>
+
+            <!-- 4. Mood Booster Station -->
+            <div class="mb-10 p-6 bg-green-100/70 rounded-3xl border-4 border-solid border-green-500">
+                <h2 class="text-3xl fun-section-title mb-4">Siddhi's Mood Booster Station</h2>
+                <div class="flex justify-center space-x-2 sm:space-x-4 mb-4 mood-selector">
+                    <button data-type="sweet" class="interactive-button bg-red-400 text-white font-bold py-2 px-4 rounded-full hover:bg-red-500">Sweet</button>
+                    <button data-type="funny" class="interactive-button bg-yellow-400 text-gray-800 font-bold py-2 px-4 rounded-full hover:bg-yellow-500">Funny</button>
+                    <button data-type="inspiring" class="interactive-button bg-blue-400 text-white font-bold py-2 px-4 rounded-full hover:bg-blue-500">Inspiring</button>
+                </div>
+                <div id="mood-booster-display" class="display-box mt-5 p-4 rounded-xl text-lg text-gray-800 font-semibold italic min-h-[40px] flex items-center justify-center transition-opacity opacity-100">
+                    Click a button to get a personalized boost!
+                </div>
+            </div>
+
+
+            <!-- Photo Gallery Section with Pop-ups -->
+            <div class="mb-6 p-6 bg-pink-50 rounded-3xl">
+                <h2 class="text-3xl fun-section-title text-[var(--text-dark)] mb-6">Our Royal Memories 📸</h2>
+                <p class="text-gray-600 mb-6 font-medium">
+                    (***Click on any photo to reveal its secret memory caption!***)
+                </p>
+                <div class="photo-grid grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+                    
+                    <!-- Photo 1: Replace URL and update the data-caption -->
+                    <div class="photo-click-target rounded-xl overflow-hidden shadow-2xl transform hover:scale-[1.05] transition duration-300 border-4 border-white cursor-pointer" 
+                         data-caption="The day we shared that perfect day, a memory I'll always cherish.">
+                        <img src="https://lh3.googleusercontent.com/pw/AP1GczNG5mbdsVWE72WT1EQy7bgTnC-Zh8CmTjgc0ywVenWwZWSql-GltV2uQRS7lGJ146aI7XCizh1wQRVPWe2wpb3RkXU1GWqTh0X80wC7PtK3XZCe1Y09MQ3jVU2zh-ReB1iiOj4BYzgommpqL35TAQ=w888-h888-s-no-gm?authuser=0" alt="A cherished memory of us together" class="w-full h-auto object-cover aspect-[4/3]" onerror="this.onerror=null; this.src='https://placehold.co/600x400/F08080/FFF?text=Error+Loading+Photo';">
+                    </div>
+                    
+                    <!-- Photo 2: Replace URL and update the data-caption -->
+                    <div class="photo-click-target rounded-xl overflow-hidden shadow-2xl transform hover:scale-[1.05] transition duration-300 border-4 border-white cursor-pointer" 
+                         data-caption="Your smile is the crown you never take off, Siddhi. It truly lights up my world.">
+                        <img src="https://lh3.googleusercontent.com/pw/AP1GczMRZb-Qu52OHPXfl2yOxBALuZa5hcXofwWg2jYorJQ9rGL8FsmZxXPCIZkTBiYeKI4lIOgitHGm4IKR2W7vP8iuovIWSV2im6vWCqRcxo-nyOhsjazMKmZ5pptxZyx0xXbiSHM-HcF9g5X2AKU3dg=w600-h800-s-no-gm?authuser=0" alt="Siddhi smiling brightly" class="w-full h-auto object-cover aspect-[4/3]" onerror="this.onerror=null; this.src='https://placehold.co/600x400/FFC0CB/FFF?text=Error+Loading+Photo';">
+                    </div>
+                    
+                    <!-- Photo 3: Replace URL and update the data-caption -->
+                    <div class="photo-click-target rounded-xl overflow-hidden shadow-2xl transform hover:scale-[1.05] transition duration-300 border-4 border-white cursor-pointer" 
+                         data-caption="A snapshot of our forever love story. Couldn't imagine life without you in it.">
+                        <img src="https://lh3.googleusercontent.com/pw/AP1GczPhVqxzCyssIuJMnTWtleEnbaWtVYYI25ALE4joiE_PfnnNlBcjrvH2MhBQQAE8YZYeVy6TT8gdTDsj9JzRRvIKjwPttoD1H5WFYOY2-A2PWAvXfo_q-zQufs36JbImSOQKtwsB_xmsq7YzfD7Aeg=w719-h720-s-no-gm?authuser=0" alt="A special romantic picture" class="w-full h-auto object-cover aspect-[4/3]" onerror="this.onerror=null; this.src='https://placehold.co/600x400/FFB6C1/FFF?text=Error+Loading+Photo';">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Closing Signature -->
+            <p class="text-3xl fun-section-title text-[var(--text-dark)] pt-8">
+                Forever Loving You, My Princess,
+                <br>
+                Vishesh 💝
+            </p>
+
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            const mainContent = document.getElementById('main-content');
+            const unveilContainer = document.getElementById('unveil-container');
+            const unveilButton = document.getElementById('unveil-button');
+            
+            // --- Unveil Logic ---
+            unveilButton.addEventListener('click', () => {
+                unveilContainer.style.display = 'none'; // Hide the button container
+                mainContent.classList.remove('hidden'); // Show the content container
+                // Trigger transition/fade effect
+                setTimeout(() => {
+                    mainContent.classList.remove('opacity-0');
+                }, 10);
+            });
+            
+            // --- Photo Pop-up Logic ---
+            
+            const modal = document.getElementById('photo-modal');
+            const modalCaption = document.getElementById('modal-caption');
+            const photoTargets = document.querySelectorAll('.photo-click-target');
+
+            window.openModal = (caption) => {
+                modalCaption.textContent = caption;
+                modal.classList.remove('hidden');
+            };
+
+            window.closeModal = () => {
+                modal.classList.add('hidden');
+            };
+
+            photoTargets.forEach(target => {
+                target.addEventListener('click', () => {
+                    const caption = target.getAttribute('data-caption');
+                    openModal(caption);
+                });
+            });
+
+            // Close modal when clicking outside (on the modal background)
+            modal.addEventListener('click', (event) => {
+                if (event.target === modal) {
+                    closeModal();
+                }
+            });
+
+
+            // --- 1. Compliment Clicker Logic (Kept concise) ---
+
+            const compliments = [
+                "Your smile is pure magic, Siddhi, and the best part of my day!",
+                "You are dazzlingly brilliant and kind, a true royal heart.",
+                "You make my world infinitely better, my love.",
+                "Your laugh is my favorite sound in the entire universe.",
+                "You're the reason I believe in fairy tales and happy endings.",
+                "Siddhi, you possess beautiful strength and amazing grace.",
+                "You inspire me to be a better person every day.",
+                "I adore your wonderful sense of humor and spirit.",
+                "You are an absolute joy, sunshine, and everything nice!",
+                "You are perfectly, wonderfully you, and I love every bit of it.",
+            ];
+
+            const complimentButton = document.getElementById('compliment-button');
+            const complimentDisplay = document.getElementById('compliment-display');
+
+            complimentButton.addEventListener('click', () => {
+                const compliment = compliments[Math.floor(Math.random() * compliments.length)];
+                complimentDisplay.style.opacity = '0';
+                setTimeout(() => {
+                    complimentDisplay.innerHTML = `"${compliment}"`;
+                    complimentDisplay.style.opacity = '1';
+                }, 100); 
+
+                if(complimentDisplay.classList.contains('opacity-0')) {
+                    complimentDisplay.classList.remove('opacity-0');
+                    complimentDisplay.style.opacity = '1';
+                }
+            });
+
+
+            // --- 2. Heart Collector Logic (Kept concise) ---
+
+            const heartButton = document.getElementById('heart-collector-button');
+            const heartCountDisplay = document.getElementById('heart-count');
+            let heartCount = 0;
+
+            heartButton.addEventListener('click', () => {
+                heartCount++;
+                heartCountDisplay.textContent = heartCount;
+                
+                // Temporary animation effect
+                heartCountDisplay.classList.add('scale-150', 'bg-yellow-300', 'text-black');
+                
+                setTimeout(() => {
+                    heartCountDisplay.classList.remove('scale-150', 'bg-yellow-300', 'text-black');
+                    heartCountDisplay.classList.add('text-white', 'bg-[var(--primary-pink)]'); // Restore color
+                }, 200);
+            });
+
+
+            // --- 3. Secret Message Decoder Logic (Kept concise) ---
+
+            const decoderButton = document.getElementById('decoder-button');
+            const secretDisplay = document.getElementById('secret-message-display');
+            const finalMessage = "Siddhi, my love for you is the most beautiful adventure I could ever ask for. You are my Queen, and every single moment with you is a treasure.";
+            const decodingChars = "!@#$%^&*{}/?~";
+            let isRevealed = false;
+
+            function decodeEffect() {
+                let cycles = 0;
+                const maxCycles = 15;
+                const interval = 50;
+
+                const decoderInterval = setInterval(() => {
+                    if (cycles >= maxCycles) {
+                        clearInterval(decoderInterval);
+                        secretDisplay.innerHTML = `<strong>${finalMessage}</strong>`;
+                        decoderButton.textContent = "🔓 Message Decrypted! 🔓";
+                        decoderButton.disabled = true;
+                        isRevealed = true;
+                        return;
+                    }
+
+                    let scrambled = '';
+                    for (let i = 0; i < finalMessage.length; i++) {
+                        scrambled += decodingChars[Math.floor(Math.random() * decodingChars.length)];
+                    }
+                    secretDisplay.innerHTML = `<span class="font-mono text-gray-700">${scrambled}</span>`;
+                    cycles++;
+                }, interval);
+            }
+
+            decoderButton.addEventListener('click', () => {
+                if (!isRevealed) {
+                    decoderButton.textContent = "DECODING... STANDBY";
+                    decoderButton.disabled = true;
+                    decodeEffect();
+                }
+            });
+
+
+            // --- 4. Mood Booster Station Logic (Kept concise) ---
+            const moodBoosters = {
+                sweet: [
+                    "You are the light in my life, shining brighter than any star in the kingdom.",
+                    "If a single flower bloomed every time I thought of you, my world would be a blooming garden.",
+                    "Your kindness is a royal superpower; thank you for using it every day.",
+                    "I love the sound of your heart beating next to mine—it's my favorite symphony."
+                ],
+                funny: [
+                    "If you were a magical creature, you'd be a cute-cumbericorn!",
+                    "Did you fall from heaven? Because so did a lot of other weird stuff, but you are the best thing that landed!",
+                    "I love you even when you steal the covers. (The royal decree permits it.)",
+                    "I think you're otterly amazing! (Yes, that's a sea otter pun, and I stand by it.)"
+                ],
+                inspiring: [
+                    "Never forget how powerful and capable you are, Princess. Go conquer the world!",
+                    "The journey is yours, and I'm so proud to watch you take every brave step.",
+                    "Your resilience is inspiring. Don't let anything dim your incredible, royal light.",
+                    "Every day is a fresh start to chase your biggest, most beautiful dreams."
+                ]
+            };
+
+            const moodButtons = document.querySelectorAll('.mood-selector button');
+            const moodDisplay = document.getElementById('mood-booster-display');
+
+            moodButtons.forEach(button => {
+                button.addEventListener('click', (event) => {
+                    const type = event.target.dataset.type;
+                    const messages = moodBoosters[type];
+                    const message = messages[Math.floor(Math.random() * messages.length)];
+
+                    moodDisplay.style.opacity = '0';
+                    setTimeout(() => {
+                        moodDisplay.innerHTML = `<span class="text-xl sm:text-2xl">${message}</span>`;
+                        moodDisplay.style.opacity = '1';
+                    }, 200);
+                });
+            });
+
+        });
+    </script>
+
+</body>
+</html>
